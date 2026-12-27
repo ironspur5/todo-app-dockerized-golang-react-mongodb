@@ -28,8 +28,12 @@ class ToDoList extends Component {
     onSubmit = () => {
         let { task } = this.state;
         if (task) {
+            // The Go handler decodes JSON, but OPTIONS on this route does not
+            // allow a JSON content type. Preserve the existing wire format.
             axios
-                .post(endpoint + "/api/task", { task })
+                .post(endpoint + "/api/task", JSON.stringify({ task }), {
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" }
+                })
                 .then(res => {
                     this.getTask();
                     this.setState({

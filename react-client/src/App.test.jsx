@@ -12,13 +12,13 @@ afterEach(() => {
   axios.defaults.adapter = originalAdapter;
 });
 
-test('loads tasks and posts a JSON task the Go server can decode', async () => {
+test('loads tasks and posts JSON without requiring a CORS preflight', async () => {
   const tasks = [{ _id: '1', task: 'First task' }];
   const newTask = 'Check + signs & spaces';
   axios.defaults.adapter = async config => {
     expect(config.url).toBe('http://localhost:8080/api/task');
     if (config.method === 'post') {
-      expect(config.headers.getContentType()).toMatch(/^application\/json/);
+      expect(config.headers.getContentType()).toBe('application/x-www-form-urlencoded');
       expect(JSON.parse(config.data)).toEqual({ task: newTask });
       tasks.push({ _id: '2', task: newTask });
     }
