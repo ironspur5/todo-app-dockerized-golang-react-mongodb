@@ -27,7 +27,7 @@ $ docker run -d -p 8080:8080 patrickguha/todoserver:latest
 Then run the Docker image for the client 
 
 ```
-$ docker run -d -p 3000:3000 patrickguha/todoclient:latest
+$ docker run -d -p 3000:3000 yourname/todoclient:latest
 ```
 
 ### 3. Finally, with both dockerized client and server running, go to localhost:3000 to see the app running!
