@@ -29,17 +29,7 @@ class ToDoList extends Component {
         let { task } = this.state;
         if (task) {
             axios
-                .post(
-                    endpoint + "/api/task",
-                    {
-                        task
-                    },
-                    {
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded"
-                        }
-                    }
-                )
+                .post(endpoint + "/api/task", { task })
                 .then(res => {
                     this.getTask();
                     this.setState({
